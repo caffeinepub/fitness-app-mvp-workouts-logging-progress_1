@@ -1,0 +1,92 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-16T12:28:22.902Z",
+  "summary": "Diff adds a Motoko backend actor with per-caller maps for profiles/routines/history plus a React+TS frontend with navigation, routines/logging/history components, React Query hooks, and a warm (amber/orange/green) theme with generated image references. However, stable persistence and the specified constraint about keeping all backend logic inside a single Motoko file (no external modules) are not evidenced, and backend error handling appears to use traps rather than explicit success/error result types.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Persist fitness app data across canister upgrades using stable variables and appropriate serialization.",
+      "reason": "The backend data stores are declared as non-stable `let` maps; no `stable var` storage or upgrade hooks/serialization are shown in the diff snippet.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Methods return clear success/error results for invalid input (e.g., missing routine, unauthorized access).",
+      "reason": "Backend methods shown use `Runtime.trap(\"...\")` for unauthorized/missing cases rather than returning explicit success/error result values.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "requirement": "Backend must remain a single Motoko actor with all logic in backend/main.mo (no external logic modules).",
+      "reason": "backend/main.mo imports and includes external authorization modules (`authorization/MixinAuthorization`, `authorization/access-control`), which implies backend logic is split across multiple files/modules.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "requirement": "Do not edit files under frontend immutablePaths (frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui).",
+      "reason": "The diff shows new files added at immutable paths (e.g., `frontend/src/hooks/useActor.ts`, `frontend/src/hooks/useInternetIdentity.ts`), which conflicts with the constraint to not edit those paths.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/hooks/useInternetIdentity.ts"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Admin/secret-token based access control initialization (e.g., `caffeineAdminToken` URL param and `_initializeAccessControlWithSecret`).",
+      "reason": "BuildRequest requires Internet Identity auth and per-Principal scoping, but does not request an admin token/secret initialization flow.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Custom authorization mixin and role/permission checks via `authorization/MixinAuthorization` and `authorization/access-control`.",
+      "reason": "Not explicitly requested; the spec only requires scoping data to the authenticated Principal, not a separate role/permission framework.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AppHeader.tsx",
+    "frontend/src/components/AppNav.tsx",
+    "frontend/src/components/AppShell.tsx",
+    "frontend/src/components/LoginButton.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/components/history/HistoryList.tsx",
+    "frontend/src/components/history/SessionDetail.tsx",
+    "frontend/src/components/logging/RoutinePicker.tsx",
+    "frontend/src/components/logging/WorkoutLoggerForm.tsx",
+    "frontend/src/components/routines/CreateRoutineDialog.tsx",
+    "frontend/src/components/routines/RoutineEditor.tsx",
+    "frontend/src/components/routines/RoutineList.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useUserProfile.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/utils.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/DashboardPage.tsx",
+    "frontend/src/pages/HistoryPage.tsx",
+    "frontend/src/pages/LogWorkoutPage.tsx",
+    "frontend/src/pages/ProfilePage.tsx",
+    "frontend/src/pages/RoutinesPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

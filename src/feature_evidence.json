@@ -1,0 +1,160 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-internet-identity-sign-in-and-ensure-all-fitness-data-is-scoped-to-the-authenticated-user-by-principal",
+      "featureTitle": "Implement Internet Identity sign-in and ensure all fitness data is scoped to the authenticated user (by Principal).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/LoginButton.tsx",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/hooks/useUserProfile.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-responsive-frontend-information-architecture-for-the-fitness-app-with-core-screens-dashboard-routines-log-workout-history-and-profile-or-settings",
+      "featureTitle": "Build a responsive frontend information architecture for the fitness app with core screens: Dashboard, Routines, Log Workout, History, and Profile (or Settings).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppHeader.tsx",
+        "frontend/src/components/AppNav.tsx",
+        "frontend/src/components/AppShell.tsx",
+        "frontend/src/pages/DashboardPage.tsx",
+        "frontend/src/pages/HistoryPage.tsx",
+        "frontend/src/pages/LogWorkoutPage.tsx",
+        "frontend/src/pages/ProfilePage.tsx",
+        "frontend/src/pages/RoutinesPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-routines-ui-allow-users-to-create-a-routine-add-edit-remove-exercises-in-a-routine-rename-routines-and-delete-routines-backed-by-the-canister-crud-apis",
+      "featureTitle": "Implement the Routines UI: allow users to create a routine, add/edit/remove exercises in a routine, rename routines, and delete routines, backed by the canister CRUD APIs.",
+      "files": [
+        "frontend/src/components/routines/CreateRoutineDialog.tsx",
+        "frontend/src/components/routines/RoutineEditor.tsx",
+        "frontend/src/components/routines/RoutineList.tsx",
+        "frontend/src/pages/RoutinesPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-log-workout-ui-select-a-routine-enter-performed-sets-for-each-exercise-reps-and-weight-or-time-for-cardio-and-save-a-workout-session-to-the-backend",
+      "featureTitle": "Implement the Log Workout UI: select a routine, enter performed sets for each exercise (reps and weight, or time for cardio), and save a workout session to the backend.",
+      "files": [
+        "frontend/src/components/logging/RoutinePicker.tsx",
+        "frontend/src/components/logging/WorkoutLoggerForm.tsx",
+        "frontend/src/pages/LogWorkoutPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-dashboard-history-views-powered-by-react-query-show-recent-workout-sessions-and-basic-progress-stats-computed-by-the-backend",
+      "featureTitle": "Implement Dashboard + History views powered by React Query: show recent workout sessions and basic progress stats computed by the backend.",
+      "files": [
+        "frontend/src/components/history/HistoryList.tsx",
+        "frontend/src/components/history/SessionDetail.tsx",
+        "frontend/src/pages/DashboardPage.tsx",
+        "frontend/src/pages/HistoryPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-coherent-visual-theme-for-the-fitness-app-and-apply-it-consistently-across-the-ui-colors-typography-spacing-and-component-styling-choose-a-distinctive-style-that-is-not-blue-purple-by-default",
+      "featureTitle": "Add a coherent visual theme for the fitness app and apply it consistently across the UI (colors, typography, spacing, and component styling). Choose a distinctive style that is not blue/purple by default.",
+      "files": [
+        "frontend/index.css",
+        "frontend/src/components/AppHeader.tsx",
+        "frontend/src/components/AppShell.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-required-generated-static-image-assets-to-the-frontend-and-use-them-in-the-ui-e-g-app-logo-and-a-hero-empty-state-illustration-store-generated-images-under-frontend-public-assets-generated",
+      "featureTitle": "Add required generated static image assets to the frontend and use them in the UI (e.g., app logo and a hero/empty-state illustration). Store generated images under frontend/public/assets/generated.",
+      "files": [
+        "frontend/src/components/AppHeader.tsx",
+        "frontend/src/pages/DashboardPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

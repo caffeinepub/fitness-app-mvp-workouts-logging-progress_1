@@ -1,0 +1,270 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Fitness app MVP frontend (auth, routines, logging, progress)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Add Internet Identity sign-in UI, gate app screens behind authentication, and scope frontend reads/writes to the authenticated user context.",
+      "acceptanceCriteria": [
+        "User can sign in and sign out with Internet Identity.",
+        "All reads/writes of app data are associated with the currently authenticated Principal.",
+        "Unauthenticated users are prompted to sign in before accessing workout data."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the root app component that uses useInternetIdentity + useActor to determine authentication state and conditionally renders either an authenticated app shell or a sign-in prompt. Ensure the authenticated shell is only reachable when identity is present. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/AuthGate.tsx",
+          "operation": "create",
+          "description": "Create an AuthGate component that blocks protected screens when unauthenticated, shows a sign-in call-to-action, and supports sign-out behavior by calling useInternetIdentity.clear() and clearing React Query cache. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create a login/logout button using the immutable useInternetIdentity hook; on logout, clear all cached application data via React Query QueryClient.clear(). Use this button in the header/login area. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useUserProfile.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for getCallerUserProfile/saveCallerUserProfile/getCallerUserRole, with enabled guards based on actor availability (to prevent profile-setup modal flash) and readable handling of authorization failures from backend traps. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create a first-login profile setup modal that prompts for user name when authenticated and getCallerUserProfile returns null; on save, calls saveCallerUserProfile and refetches the current profile query. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Build responsive navigation and core screen layout for Dashboard, Routines, Log Workout, History, and Profile/Settings.",
+      "acceptanceCriteria": [
+        "Users can navigate between Dashboard, Routines, Log Workout, History, and Profile/Settings.",
+        "Layout works on mobile and desktop (responsive).",
+        "Each screen has clear headings and user-facing text in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AppShell.tsx",
+          "operation": "create",
+          "description": "Create a responsive app shell with a header (logo + login/profile area) and navigation (mobile bottom nav + desktop sidebar/top nav) for switching between Dashboard, Routines, Log Workout, History, and Profile screens. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/AppHeader.tsx",
+          "operation": "create",
+          "description": "Create an app header that includes the generated logo image and a compact authenticated user area (profile name + LoginButton for logout). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/AppNav.tsx",
+          "operation": "create",
+          "description": "Create navigation UI that works on mobile/desktop and allows switching between the required screens without introducing extra top-level routes. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "create",
+          "description": "Create the Dashboard screen with clear heading and sections for progress summary, recent sessions, and a hero/empty-state area. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/RoutinesPage.tsx",
+          "operation": "create",
+          "description": "Create the Routines screen container (list + routine editor area) with clear heading and responsive layout. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/LogWorkoutPage.tsx",
+          "operation": "create",
+          "description": "Create the Log Workout screen container with clear heading and responsive form layout for selecting routine and entering sets. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HistoryPage.tsx",
+          "operation": "create",
+          "description": "Create the History screen container showing chronological sessions and a detail view area for a selected session. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ProfilePage.tsx",
+          "operation": "create",
+          "description": "Create a Profile/Settings screen to display and edit the caller's user profile (name + optional fields) using the backend profile methods, with clear headings and English UI text. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the AppShell and the five required screens into the app, ensuring all screens are protected by AuthGate and are reachable via the navigation. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement Routines UI with create/update/delete routines and add/edit/remove exercises, backed by canister CRUD methods.",
+      "acceptanceCriteria": [
+        "User can create a routine with a name.",
+        "User can add exercises (at minimum: exercise name; optionally category) to a routine and edit/remove them.",
+        "User can rename and delete routines.",
+        "All changes persist and are visible after refresh."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useRoutines.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for routines: listRoutines, getRoutine, createRoutine, updateRoutine, deleteRoutine using the actor from useActor; include cache invalidation and optimistic UX where safe. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/routines/RoutineList.tsx",
+          "operation": "create",
+          "description": "Create a routine list component that displays routines and supports selecting one for editing; includes loading/error/empty states. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/routines/RoutineEditor.tsx",
+          "operation": "create",
+          "description": "Create a routine editor that allows renaming, adding/editing/removing exercises (exercise name and type: weight+reps vs timed), and saving updates via updateRoutine; include delete routine action. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/routines/CreateRoutineDialog.tsx",
+          "operation": "create",
+          "description": "Create a create-routine UI (dialog or inline form) that collects a routine name and calls createRoutine, then refreshes the routines list. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/RoutinesPage.tsx",
+          "operation": "modify",
+          "description": "Wire RoutineList, CreateRoutineDialog, and RoutineEditor into the Routines page and connect them to the routines hooks; ensure persistence by refetching list on load/refresh. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Implement Log Workout UI to select a routine, enter multiple sets per exercise (reps/weight or timed), and save a workout session.",
+      "acceptanceCriteria": [
+        "User can start a log from a selected routine.",
+        "User can add multiple sets per exercise and enter values.",
+        "Saving creates a timestamped workout log entry stored in the backend and visible in History."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useWorkoutLogging.ts",
+          "operation": "create",
+          "description": "Add React Query mutation hook for logWorkoutSession and supporting helpers for building a WorkoutSession from form state; on success, invalidate workout history queries so History updates. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/logging/RoutinePicker.tsx",
+          "operation": "create",
+          "description": "Create a routine picker for starting a workout log from an existing routine (fed by listRoutines). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/logging/WorkoutLoggerForm.tsx",
+          "operation": "create",
+          "description": "Create the workout logging form that renders exercises from the selected routine and allows adding multiple sets per exercise (weight+reps or timed). Map multiple sets into the backend WorkoutSession.exercises representation (e.g., one Exercise entry per set) and set a timestamp at save time. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/LogWorkoutPage.tsx",
+          "operation": "modify",
+          "description": "Wire RoutinePicker + WorkoutLoggerForm into Log Workout page; include loading/error states when routines are unavailable and success feedback after saving. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Implement Dashboard and History views using React Query with recent sessions and basic progress stats, including loading and error states.",
+      "acceptanceCriteria": [
+        "Dashboard shows a summary (e.g., workouts in last 7/30 days) and a list of recent sessions.",
+        "History shows a chronological list of workout logs with a detail view per session.",
+        "Data loading states and error states are handled (skeleton/spinner + readable error message)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useWorkoutHistory.ts",
+          "operation": "create",
+          "description": "Add React Query hook to fetch workout history via getWorkoutHistory; provide derived selectors for recent sessions and basic computed stats for display. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/history/HistoryList.tsx",
+          "operation": "create",
+          "description": "Create a chronological history list component backed by the workout history query, with loading skeleton/spinner, empty state, and readable error UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/history/SessionDetail.tsx",
+          "operation": "create",
+          "description": "Create a session detail component to display exercises/sets for a selected WorkoutSession, including formatted timestamp and routine association where possible. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/dashboard/ProgressSummary.tsx",
+          "operation": "create",
+          "description": "Create a progress summary component for Dashboard (workouts in last 7/30 days and other simple aggregates derived from history data) and render recent sessions list. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Wire ProgressSummary and recent sessions into Dashboard with appropriate loading/error/empty states; include a hero/empty-state illustration area when no data exists. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HistoryPage.tsx",
+          "operation": "modify",
+          "description": "Wire HistoryList + SessionDetail into History page with selection state; ensure logging a workout causes this screen to refresh via query invalidation. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Apply a consistent, distinctive (non-blue/purple) fitness-themed visual theme across the UI using Tailwind + existing global styling entry points.",
+      "acceptanceCriteria": [
+        "A single, consistent theme is applied across all screens (buttons, cards, inputs, headers).",
+        "Theme uses a distinct palette (avoid default blue/purple look unless explicitly required later).",
+        "Typography and spacing create a clear hierarchy for workouts/logging flows."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.css",
+          "operation": "modify",
+          "description": "Adjust CSS variable theme tokens (e.g., --primary/--accent/--ring/--chart-* and related foreground/background tokens) to a warm earthy palette (e.g., greens/oranges/sand) and ensure consistent base typography/spacing for headings, cards, and forms."
+        },
+        {
+          "path": "frontend/src/components/AppShell.tsx",
+          "operation": "modify",
+          "description": "Apply consistent layout styling (spacing, container widths, card sections) and ensure responsive behavior for mobile and desktop; keep UI coherent across screens. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/AppHeader.tsx",
+          "operation": "modify",
+          "description": "Ensure header styling matches the chosen theme (background, borders, typography) and remains readable across breakpoints. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Add required generated static image assets and use them in the UI for logo and hero/empty states.",
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are referenced directly by the frontend (not served via backend).",
+        "At least one generated logo image is used in the app header/login area.",
+        "At least one generated illustration is used in a dashboard hero or empty state."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/fitness-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated static logo asset at frontend/public/assets/generated/fitness-logo.dim_512x512.png for direct frontend use."
+        },
+        {
+          "path": "frontend/public/assets/generated/fitness-hero.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add the generated static hero illustration asset at frontend/public/assets/generated/fitness-hero.dim_1600x900.png for direct frontend use."
+        },
+        {
+          "path": "frontend/public/assets/generated/fitness-empty-state.dim_1200x800.png",
+          "operation": "create",
+          "description": "Add the generated static empty-state illustration asset at frontend/public/assets/generated/fitness-empty-state.dim_1200x800.png for direct frontend use."
+        },
+        {
+          "path": "frontend/src/components/AppHeader.tsx",
+          "operation": "modify",
+          "description": "Reference frontend/public/assets/generated/fitness-logo.dim_512x512.png in the header/login area and ensure it is visible in both authenticated and unauthenticated states. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Reference frontend/public/assets/generated/fitness-hero.dim_1600x900.png for a dashboard hero section and use frontend/public/assets/generated/fitness-empty-state.dim_1200x800.png as an empty state illustration when there are no routines/logs. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

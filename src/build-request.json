@@ -1,0 +1,190 @@
+{
+  "kind": "build_request",
+  "title": "Fitness app MVP (workouts, logging, progress)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement Internet Identity sign-in and ensure all fitness data is scoped to the authenticated user (by Principal).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a fitness app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can sign in and sign out with Internet Identity.",
+        "All reads/writes of app data are associated with the currently authenticated Principal.",
+        "Unauthenticated users are prompted to sign in before accessing workout data."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create backend data models and stable storage for a fitness app: user profile basics, workout routines (named collections of exercises), and workout logs (performed sessions with sets/reps/weight/time).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a fitness app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend can store and retrieve: (a) routines, (b) exercises within routines, and (c) logged workout sessions with timestamped entries and per-exercise set details.",
+        "Data is persisted across canister upgrades using stable variables and appropriate serialization.",
+        "All operations enforce per-Principal ownership (no cross-user access)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Expose backend canister methods for CRUD operations needed by the frontend: create/list/update/delete routines, create/list workout logs, and fetch a user’s recent history and simple aggregates.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a fitness app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "There are query methods for listing routines and recent logs, and update methods for creating/updating/deleting routines and creating logs.",
+        "Methods return clear success/error results for invalid input (e.g., missing routine, unauthorized access).",
+        "A summary method returns basic progress aggregates (e.g., total workouts in last 7/30 days, total volume for a selected exercise if available in logs)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build a responsive frontend information architecture for the fitness app with core screens: Dashboard, Routines, Log Workout, History, and Profile (or Settings).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a fitness app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can navigate between Dashboard, Routines, Log Workout, History, and Profile/Settings.",
+        "Layout works on mobile and desktop (responsive).",
+        "Each screen has clear headings and user-facing text in English."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement the Routines UI: allow users to create a routine, add/edit/remove exercises in a routine, rename routines, and delete routines, backed by the canister CRUD APIs.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a fitness app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can create a routine with a name.",
+        "User can add exercises (at minimum: exercise name; optionally category) to a routine and edit/remove them.",
+        "User can rename and delete routines.",
+        "All changes persist and are visible after refresh."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement the Log Workout UI: select a routine, enter performed sets for each exercise (reps and weight, or time for cardio), and save a workout session to the backend.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a fitness app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can start a log from a selected routine.",
+        "User can add multiple sets per exercise and enter values.",
+        "Saving creates a timestamped workout log entry stored in the backend and visible in History."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement Dashboard + History views powered by React Query: show recent workout sessions and basic progress stats computed by the backend.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a fitness app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard shows a summary (e.g., workouts in last 7/30 days) and a list of recent sessions.",
+        "History shows a chronological list of workout logs with a detail view per session.",
+        "Data loading states and error states are handled (skeleton/spinner + readable error message)."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Add a coherent visual theme for the fitness app and apply it consistently across the UI (colors, typography, spacing, and component styling). Choose a distinctive style that is not blue/purple by default.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a fitness app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A single, consistent theme is applied across all screens (buttons, cards, inputs, headers).",
+        "Theme uses a distinct palette (avoid default blue/purple look unless explicitly required later).",
+        "Typography and spacing create a clear hierarchy for workouts/logging flows."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Add required generated static image assets to the frontend and use them in the UI (e.g., app logo and a hero/empty-state illustration). Store generated images under frontend/public/assets/generated.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a fitness app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are referenced directly by the frontend (not served via backend).",
+        "At least one generated logo image is used in the app header/login area.",
+        "At least one generated illustration is used in a dashboard hero or empty state."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (all logic in backend/main.mo).",
+    "Do not edit files under frontend immutablePaths (frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui); compose and use them as-is.",
+    "Use React + TypeScript + Tailwind + React Query on the frontend."
+  ],
+  "nonGoals": [
+    "Wearable integrations (Apple Health, Google Fit).",
+    "Workout plan recommendations using external AI/LLM services.",
+    "Real-time features (live coaching, chat, WebSockets).",
+    "Payments/subscriptions.",
+    "External database usage (Postgres/MySQL/Mongo/etc.)."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Fitness app logo mark, minimal vector style (fitness-logo.dim_512x512.png)",
+      "Fitness-themed hero illustration with abstract shapes and a person training, warm earthy palette (fitness-hero.dim_1600x900.png)",
+      "Empty-state illustration for no routines/logs, simple line art (fitness-empty-state.dim_1200x800.png)"
+    ],
+    "edits": []
+  }
+}
